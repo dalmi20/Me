@@ -1,0 +1,12 @@
+# Versions verified on 2026-12-08 (Python 3.13, Linux) with the existing harness: 37/37 Step 5.1 tests, 35/35 Step 5.2 tests.
+rdflib==7.6.0
+owlrl==7.6.2
+openpyxl==3.1.5
+xlrd==2.0.2
+xlwt==1.3.0        # only used by the Step 5.1 tests (fabricated .xls files)
+pyxlsb==1.0.10
+pandas==3.1.2
+numpy==2.5.5
+nbformat           # notebook assembly (outils/assembler.py)
+# Optional, real NLI readers (R1, R2). Not verified here: the model hub is not reachable from the development sandbox.
+#   torch, transformers   + model MoritzLaurer/bge-m3-zeroshot-v2.0 downloaded once, then used offline.
