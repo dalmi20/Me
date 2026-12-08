@@ -15,8 +15,8 @@ Current status, findings and the proposal awaiting approval: `docs/phase1_analys
 ## Language
 
 - Talk to the researcher in **French** (informal "tu", short and direct).
-- Code, identifiers, documentation, agent and skill definitions, scientific terms: **English**. Existing pipeline code
-  is in French: keep its names when editing it (surgical changes), write new modules in English.
+- Code, identifiers, documentation, agent and skill definitions, scientific terms: **English**, except the notebook
+  cells, which stay in French for consistency with the existing pipeline.
 
 ## Confidentiality — this GitHub repository is PUBLIC
 
@@ -30,26 +30,27 @@ Current status, findings and the proposal awaiting approval: `docs/phase1_analys
 ## Commands
 
 ```bash
-scripts/run_tests.sh            # regression tests: Step 5.1 (37) + Step 5.2 (35), fake NLI, synthetic inputs
+scripts/run_tests.sh            # regression tests: Step 5.1 (37) + Step 5.2 (52), fake NLI + fake embeddings, synthetic inputs
 scripts/run_tests.sh T.py       # stop after the Step 5.1 Excel tests
 cd "$AIMM_SRC" && H_NLI=faux python outils/harnais.py tests/entrees /tmp/out 24.py   # full run without Jupyter
-python outils/assembler.py cellules AIMM_mesure_v1.9.ipynb                         # rebuild the notebook from cells
+python outils/assembler.py cellules AIMM_mesure_v1.10.ipynb                         # rebuild the notebook from cells
 python .claude/skills/ontology-analysis/ontology_profile.py <ontology.owl>          # read-only ontology profile
 ```
 Windows: `.\scripts\run_tests.ps1`. Setup: `python -m venv .venv` then `pip install -r requirements.txt`.
-`H_NLI=faux` = deterministic fake NLI; unset = no NLI (single reader, uncalibrated). The real NLI model
+`H_NLI=faux` / `H_EMB=faux` = deterministic fake NLI / fake embeddings; unset = that reader abstains. The real NLI model
 (`MoritzLaurer/bge-m3-zeroshot-v2.0`) cannot be downloaded from the development sandbox: verify it on Kaggle or locally.
 There is no single-test selector: tests are cells (`T.py`, `T2.py`) that assert and stop the run on failure.
 
 ## Architecture (in `$AIMM_SRC`)
 
-- The notebook `AIMM_mesure_v1.9.ipynb` is **assembled** from `cellules/*.py` (one file per cell; `00.md` intro).
+- The notebook `AIMM_mesure_v1.10.ipynb` is **assembled** from `cellules/*.py` (one file per cell; `00.md` intro).
   Edit the cells, never the notebook. Cells run in one shared namespace, in this order:
   `02` settings + loading (ontology, documents, Step 4.8 links found by content) → `03` common tools, journal columns
   `COLONNES` → `05` Excel method (.xlsx/.xlsm/.xls/.xlsb/.csv) → `06` format dispatcher (`METHODE_DU_FORMAT`, `A_VENIR`)
   → `07` conservation check → `T` tests → `10` read linked files → `etape5_journal` → `13` conservation report →
   `20` what the ontology says per indicator × process → `21` situate units + OWL 2 RL reasoning per profile → `22` readers
-  and Dawid–Skene agreement → `23` deduce evidence class and probability → `T2` tests → `24` evidence log
+  and Dawid–Skene agreement → `22e` semantic layer (row structure, structural surprise, ontology anchors, reader R4
+  by sentence embeddings) → `23` deduce evidence class and probability → `T2` tests → `24` evidence log
   `etape5_preuves.xlsx` → `11`/`12` viewers.
 - Format-specific code ends at the journal; everything from `20` on is format-agnostic. New formats = new readers
   returning the same columns, each with its own conservation check and tests.

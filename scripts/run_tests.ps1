@@ -7,7 +7,7 @@ $Src  = if ($env:AIMM_SRC) { $env:AIMM_SRC } else { Join-Path $Root "aimm_local\
 $Py   = if (Test-Path (Join-Path $Root ".venv\Scripts\python.exe")) { Join-Path $Root ".venv\Scripts\python.exe" } else { "python" }
 if (-not (Test-Path (Join-Path $Src "outils\harnais.py"))) { Write-Error "AIMM sources not found in $Src (set AIMM_SRC)"; exit 1 }
 $Out = Join-Path ([System.IO.Path]::GetTempPath()) ("aimm_tests_" + [guid]::NewGuid())
-$env:H_NLI = "faux"; $env:PYTHONUTF8 = "1"
+$env:H_NLI = "faux"; $env:H_EMB = "faux"; $env:PYTHONUTF8 = "1"
 Push-Location $Src
 & $Py outils\harnais.py tests\entrees (Join-Path $Out "sorties") $LastCell *> (Join-Path $Out "run.log")
 $Code = $LASTEXITCODE

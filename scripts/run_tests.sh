@@ -13,7 +13,7 @@ if [ ! -f "$SRC/outils/harnais.py" ]; then
   echo "AIMM sources not found in $SRC (set AIMM_SRC). Tests skipped." >&2; exit 0
 fi
 OUT="$(mktemp -d)"; LOG="$OUT/run.log"
-( cd "$SRC" && H_NLI=faux "$PY" outils/harnais.py tests/entrees "$OUT/sorties" "${1:-24.py}" ) >"$LOG" 2>&1
+( cd "$SRC" && H_NLI=faux H_EMB=faux "$PY" outils/harnais.py tests/entrees "$OUT/sorties" "${1:-24.py}" ) >"$LOG" 2>&1
 CODE=$?
 grep -E "TESTS DE LA MÉTHODE EXCEL|tests de la 5\.2|échou|AssertionError|Traceback" "$LOG" | head -20
 if [ $CODE -ne 0 ]; then echo "REGRESSION TESTS FAILED (exit $CODE). Full log: $LOG" >&2; tail -25 "$LOG" >&2; exit 1; fi

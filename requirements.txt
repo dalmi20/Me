@@ -8,5 +8,6 @@ pyxlsb==1.0.10
 pandas==3.1.2
 numpy==2.5.5
 nbformat           # notebook assembly (outils/assembler.py)
+# Optional, reader R4 (embeddings): sentence-transformers + model sentence-transformers/distiluse-base-multilingual-cased-v2.
 # Optional, real NLI readers (R1, R2). Not verified here: the model hub is not reachable from the development sandbox.
 #   torch, transformers   + model MoritzLaurer/bge-m3-zeroshot-v2.0 downloaded once, then used offline.
