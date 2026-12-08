@@ -30,10 +30,10 @@ Current status, findings and the proposal awaiting approval: `docs/phase1_analys
 ## Commands
 
 ```bash
-scripts/run_tests.sh            # regression tests: Step 5.1 (37) + Step 5.2 (56), fake NLI + fake embeddings, synthetic inputs
+scripts/run_tests.sh            # regression tests: Step 5.1 (37) + Step 5.2 (58), fake NLI + fake embeddings, synthetic inputs
 scripts/run_tests.sh T.py       # stop after the Step 5.1 Excel tests
 cd "$AIMM_SRC" && H_NLI=faux python outils/harnais.py tests/entrees /tmp/out 24.py   # full run without Jupyter
-python outils/assembler.py cellules AIMM_mesure_v1.10.ipynb                         # rebuild the notebook from cells
+python outils/assembler.py cellules AIMM_mesure_v1.11.ipynb                         # rebuild the notebook from cells
 python .claude/skills/ontology-analysis/ontology_profile.py <ontology.owl>          # read-only ontology profile
 ```
 Windows: `.\scripts\run_tests.ps1`. Setup: `python -m venv .venv` then `pip install -r requirements.txt`.
@@ -43,7 +43,7 @@ There is no single-test selector: tests are cells (`T.py`, `T2.py`) that assert 
 
 ## Architecture (in `$AIMM_SRC`)
 
-- The notebook `AIMM_mesure_v1.10.ipynb` is **assembled** from `cellules/*.py` (one file per cell; `00.md` intro).
+- The notebook `AIMM_mesure_v1.11.ipynb` is **assembled** from `cellules/*.py` (one file per cell; `00.md` intro).
   Edit the cells, never the notebook. Cells run in one shared namespace, in this order:
   `02` settings + loading (ontology, documents, Step 4.8 links found by content) → `03` common tools, journal columns
   `COLONNES` → `05` Excel method (.xlsx/.xlsm/.xls/.xlsb/.csv) → `06` format dispatcher (`METHODE_DU_FORMAT`, `A_VENIR`)
