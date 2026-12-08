@@ -30,7 +30,7 @@ Current status, findings and the proposal awaiting approval: `docs/phase1_analys
 ## Commands
 
 ```bash
-scripts/run_tests.sh            # regression tests: Step 5.1 (37) + Step 5.2 (52), fake NLI + fake embeddings, synthetic inputs
+scripts/run_tests.sh            # regression tests: Step 5.1 (37) + Step 5.2 (56), fake NLI + fake embeddings, synthetic inputs
 scripts/run_tests.sh T.py       # stop after the Step 5.1 Excel tests
 cd "$AIMM_SRC" && H_NLI=faux python outils/harnais.py tests/entrees /tmp/out 24.py   # full run without Jupyter
 python outils/assembler.py cellules AIMM_mesure_v1.10.ipynb                         # rebuild the notebook from cells
