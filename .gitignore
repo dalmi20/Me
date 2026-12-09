@@ -1,0 +1,41 @@
+# ── CONFIDENTIALITY: this GitHub repository is PUBLIC.
+# Industrial documents, the ontology, the notebooks (with their executed outputs), the classification outputs,
+# the unit journals and the evidence logs must NEVER be committed. They live in aimm_local/ (or another local folder
+# pointed to by AIMM_SRC) on the researcher's machine only.
+aimm_local/
+data/
+sorties/
+outputs/
+*.owl
+*.ttl
+*.rdf
+*.ipynb
+*.xlsx
+*.xlsm
+*.xlsb
+*.xls
+*.csv
+*.pdf
+*.docx
+*.doc
+*.eml
+*.msg
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.pkl
+*.zip
+
+# ── environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.claude/settings.local.json
+
+# Research documents not published (repository is public)
+docs/phase1_analysis_report.md
